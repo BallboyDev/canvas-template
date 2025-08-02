@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Langton's Ant</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="antCanvas"></canvas>
+    <script>
+        const canvas = document.getElementById('antCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const cellSize = 4; // 개미가 움직이는 각 셀의 크기 (픽셀)
+        let width, height;
+        let grid;
+        let ant;
+
+        function setup() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            
+            const gridWidth = Math.floor(width / cellSize);
+            const gridHeight = Math.floor(height / cellSize);
+
+            // 그리드를 2D 배열로 생성하고 0(흰색)으로 초기화
+            grid = Array(gridWidth).fill(null).map(() => Array(gridHeight).fill(0));
+
+            // 개미의 초기 상태 (위치와 방향)
+            ant = {
+                x: Math.floor(gridWidth / 2),
+                y: Math.floor(gridHeight / 2),
+                dir: 0 // 0: 위, 1: 오른쪽, 2: 아래, 3: 왼쪽
+            };
+            
+            // 초기 캔버스 배경 설정
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, width, height);
+        }
+
+        function updateAndDraw() {
+            // 시뮬레이션 속도를 위해 한 프레임에 여러 단계를 실행
+            for (let i = 0; i < 100; i++) {
+                // 경계를 벗어나는지 확인
+                if (ant.x < 0 || ant.x >= grid.length || ant.y < 0 || ant.y >= grid[0].length) {
+                    // 개미가 경계를 벗어나면 시뮬레이션을 재시작
+                    setup();
+                    return;
+                }
+
+                const currentCellColor = grid[ant.x][ant.y];
+
+                // 1. 현재 셀의 색상에 따라 방향 전환
+                if (currentCellColor === 0) { // 흰색 셀
+                    ant.dir = (ant.dir + 1) % 4; // 시계 방향으로 90도 회전
+                    grid[ant.x][ant.y] = 1; // 셀 색상을 검은색으로 변경
+                    ctx.fillStyle = 'black';
+                } else { // 검은색 셀
+                    ant.dir = (ant.dir - 1 + 4) % 4; // 반시계 방향으로 90도 회전
+                    grid[ant.x][ant.y] = 0; // 셀 색상을 흰색으로 변경
+                    ctx.fillStyle = 'white';
+                }
+
+                // 2. 변경된 셀을 캔버스에 그리기
+                ctx.fillRect(ant.x * cellSize, ant.y * cellSize, cellSize, cellSize);
+
+                // 3. 앞으로 한 칸 이동
+                if (ant.dir === 0) ant.y--;      // 위
+                else if (ant.dir === 1) ant.x++; // 오른쪽
+                else if (ant.dir === 2) ant.y++; // 아래
+                else if (ant.dir === 3) ant.x--; // 왼쪽
+            }
+        }
+
+        function animate() {
+            updateAndDraw();
+            requestAnimationFrame(animate);
+        }
+
+        // 창 크기가 변경될 때 캔버스 크기를 재조정하고 시뮬레이션 재시작
+        window.addEventListener('resize', setup);
+
+        // 초기화 및 애니메이션 시작
+        setup();
+        animate();
+    </script>
+</body>
+</html>

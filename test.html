@@ -1,0 +1,125 @@
+<style>
+    canvas {
+        border: 1px solid #ccc;
+        display: block;
+        margin: 1rem auto;
+    }
+</style>
+
+<div id="position">[ click ]</div>
+<canvas id="roadmap" width="1000" height="800"></canvas>
+<script>
+    const skill = [
+        { text: "ballboyDev", x: 454, y: 390 },
+
+        // 5
+        { text: "Backend", x: 454, y: 190 },
+        { text: "Backend_1", x: 454, y: 65 },
+        { text: "Backend_2", x: 345, y: 95 },
+        { text: "Backend_3", x: 563, y: 95 },
+        { text: "Backend_4", x: 240, y: 130 },
+        { text: "Backend_5", x: 668, y: 130 },
+
+        // 8
+        { text: "Database", x: 170, y: 352 },
+        { text: "Database_1", x: 170, y: 210 },
+        { text: "Database_2", x: 170, y: 494 },
+        { text: "Database_3", x: 65, y: 258 },
+        { text: "Database_4", x: 65, y: 446 },
+        { text: "Database_5", x: 20, y: 317 },
+        { text: "Database_6", x: 20, y: 387 },
+        { text: "Database_7", x: 300, y: 235 },
+        { text: "Database_8", x: 300, y: 469 },
+
+        // 8
+        { text: "Infra", x: 738, y: 348 },
+        { text: "Infra_1", x: 738, y: 210 },
+        { text: "Infra_2", x: 738, y: 494 },
+        { text: "Infra_3", x: 843, y: 258 },
+        { text: "Infra_4", x: 843, y: 446 },
+        { text: "Infra_5", x: 888, y: 317 },
+        { text: "Infra_6", x: 888, y: 387 },
+        { text: "Infra_7", x: 608, y: 235 },
+        { text: "Infra_8", x: 608, y: 469 },
+
+        // 9
+        { text: "Frontend", x: 298, y: 622 },
+        { text: "Frontend_0", x: 454, y: 622 },
+        { text: "frontend_1", x: 298, y: 752 },
+        { text: "frontend_5", x: 298, y: 513 },
+        { text: "frontend_3", x: 180, y: 752 },
+        { text: "frontend_6", x: 180, y: 531 },
+        { text: "frontend_4", x: 92, y: 703 },
+        { text: "frontend_7", x: 92, y: 575 },
+        { text: "frontend_8", x: 75, y: 639 },
+        { text: "frontend_2", x: 390, y: 706 },
+
+        // 7
+        { text: "ETC", x: 610, y: 622 },
+        { text: "ETC_1", x: 610, y: 752 },
+        { text: "ETC_5", x: 610, y: 513 },
+        { text: "ETC_3", x: 728, y: 752 },
+        { text: "ETC_6", x: 728, y: 531 },
+        { text: "ETC_4", x: 816, y: 703 },
+        { text: "ETC_7", x: 816, y: 575 },
+        { text: "ETC_8", x: 833, y: 639 },
+        { text: "ETC_2", x: 518, y: 706 },
+    ]
+
+    let pos = ''
+
+    const btn = document.getElementById('position')
+    btn.addEventListener('click', (e) => {
+        console.log(pos)
+    })
+
+    const canvas = document.getElementById('roadmap')
+    canvas.addEventListener('click', (e) => {
+        console.log('click')
+        const { clientX, clientY, offsetX, offsetY } = e
+
+        pos += `x: ${offsetX}, y: ${offsetY}\n`
+
+        drawNode({ x: offsetX, y: offsetY, text: "test" })
+    })
+
+
+    const ctx = canvas.getContext('2d')
+
+    const drawNode = (item) => {
+        // console.log(item)
+
+        const { x, y, text } = item
+        ctx.beginPath();
+        ctx.rect(x, y, 92, 20);
+        ctx.fillStyle = "skyblue";
+        ctx.fill();
+
+        ctx.strokeStyle = "black";
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "black";
+        ctx.font = "0.8rem sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, x + 46, y + 10);
+    }
+
+    const drawLine = (item) => {
+        if (!item?.root) return false
+        const start = item
+        const end = node[item.root]
+
+        ctx.beginPath();
+        ctx.moveTo(start.x + 55, start.y + 12.5);
+        ctx.lineTo(end.x + 55, end.y + 12.5);
+        ctx.strokeStyle = "gray";
+        ctx.stroke();
+
+    }
+
+    skill.forEach((v) => {
+        drawNode(v)
+    })
+</script>

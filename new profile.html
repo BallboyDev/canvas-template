@@ -1,0 +1,144 @@
+<style>
+    #wrapper {
+        width: 100%;
+        height: 100%;
+        /* background-color: skyblue; */
+    }
+
+    canvas {
+        border: 1px solid black;
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+</style>
+
+<canvas id="cvs"></canvas>
+
+<script>
+    const canvas = document.getElementById('cvs');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+    }
+
+    window.addEventListener('resize', () => {
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+    });
+    resizeCanvas();
+
+    const skills = {
+        root: { text: "ballboyDev", x: 454, y: 390, color: "white" },
+
+        // 5
+        B: { root: "root", text: "Backend", x: 454, y: 190, color: '#779ECB' },
+        B1: { root: "B", text: "Backend_1", x: 454, y: 65, url: "https://img.shields.io/badge/Nest.js-★★★-ea2862" },
+        B2: { root: "B", text: "Backend_2", x: 345, y: 95, url: "https://img.shields.io/badge/Express.js-★★★-e6edf3" },
+        B3: { root: "B", text: "Backend_3", x: 563, y: 95, url: "https://img.shields.io/badge/Spring-★★-77bc1f" },
+        B4: { root: "B", text: "Backend_4", x: 240, y: 130, url: "https://img.shields.io/badge/.Net-★-512bd4" },
+        B5: { root: "B", text: "Backend_5", x: 668, y: 130, url: "https://img.shields.io/badge/FastAPI-★-04988" },
+
+        // 8
+        D: { root: "root", text: "Database", x: 170, y: 352, color: '#B2D8B2' },
+        D1: { root: "D", text: "Database_1", x: 170, y: 210, url: "https://img.shields.io/badge/MSSQL-★★-0078d4" },
+        D2: { root: "D", text: "Database_2", x: 170, y: 494, url: "https://img.shields.io/badge/MariaDB-★★★-013245" },
+        D3: { root: "D", text: "Database_3", x: 65, y: 258, url: "https://img.shields.io/badge/PostgreSQL-★★★-31638c" },
+        D4: { root: "D", text: "Database_4", x: 65, y: 446, url: "https://img.shields.io/badge/MongoDB-★★★-4da53f" },
+        D5: { root: "D", text: "Database_5", x: 20, y: 317, url: "https://img.shields.io/badge/Redis-★★-d12e26" },
+        D6: { root: "D", text: "Database_6", x: 20, y: 387, url: "https://img.shields.io/badge/Mybatis-★★-3b2f2f" },
+        D7: { root: "D", text: "Database_7", x: 300, y: 235, url: "https://img.shields.io/badge/mongoose-★★★-880000" },
+        D8: { root: "D", text: "Database_8", x: 300, y: 469, url: "https://img.shields.io/badge/TypeORM-★★★-e3332" },
+
+        // 8
+        I: { root: "root", text: "Infra", x: 738, y: 348, color: '#BDB8AD' },
+        I1: { root: "I", text: "Infra_1", x: 738, y: 210, url: "https://img.shields.io/badge/AWS-★★-f79400" },
+        I2: { root: "I", text: "Infra_2", x: 738, y: 494, url: "https://img.shields.io/badge/NCP-★★-01cfa5" },
+        I3: { root: "I", text: "Infra_3", x: 843, y: 258, url: "https://img.shields.io/badge/Docker-★★★-0997e5" },
+        I4: { root: "I", text: "Infra_4", x: 843, y: 446, url: "https://img.shields.io/badge/Kubernetes-★★-3069de" },
+        I5: { root: "I", text: "Infra_5", x: 888, y: 317, url: "https://img.shields.io/badge/Restful--API-★★★-181818" },
+        I6: { root: "I", text: "Infra_6", x: 888, y: 387, url: "https://img.shields.io/badge/GraphQL-★★-de33a6" },
+        I7: { root: "I", text: "Infra_7", x: 608, y: 235, url: "https://img.shields.io/badge/socket.io-★★-181818" },
+        I8: { root: "I", text: "Infra_8", x: 608, y: 469, url: "https://img.shields.io/badge/WebRTC-★★-f7f7f" },
+
+        // 9
+        F: { root: "root", text: "Frontend", x: 298, y: 622, color: '#E2A384' },
+        F0: { root: "F", text: "Frontend_0", x: 454, y: 622, url: "https://img.shields.io/badge/HTML5/CSS3/ES6+-★★★-181818" },
+        F1: { root: "F", text: "frontend_1", x: 298, y: 752, url: "https://img.shields.io/badge/React/Nest.js-★★★-5ed3f3" },
+        F2: { root: "F", text: "frontend_2", x: 390, y: 706, url: "https://img.shields.io/badge/React_Context-★★-181818" },
+        F3: { root: "F", text: "frontend_3", x: 180, y: 752, url: "https://img.shields.io/badge/React_Query-★★-181818" },
+        F4: { root: "F", text: "frontend_4", x: 92, y: 703, url: "https://img.shields.io/badge/React_Strap-★★★-ff4281" },
+        F5: { root: "F", text: "frontend_5", x: 298, y: 513, url: "https://img.shields.io/badge/SASS-★★★-cc6699" },
+        F6: { root: "F", text: "frontend_6", x: 180, y: 531, url: "https://img.shields.io/badge/Svelte--Kit-★★-f96743" },
+        F7: { root: "F", text: "frontend_7", x: 92, y: 575, url: "https://img.shields.io/badge/JSP-★-ffa500" },
+        F8: { root: "F", text: "frontend_8", x: 75, y: 639, url: "https://img.shields.io/badge/jQuery-★★★-0769a" },
+
+        // 7
+        E: { root: "root", text: "ETC", x: 610, y: 622, color: '#C3A9C3' },
+        E1: { root: "E", text: "ETC_1", x: 610, y: 752, url: "https://img.shields.io/badge/Git/GitHub-★★★-e9573d" },
+        E2: { root: "E", text: "ETC_2", x: 518, y: 706, url: "https://img.shields.io/badge/SVN-★★-7c97c3" },
+        E3: { root: "E", text: "ETC_3", x: 728, y: 752, url: "https://img.shields.io/badge/MS--SourceSafe-★★-362e38" },
+        E4: { root: "E", text: "ETC_4", x: 816, y: 703, url: "https://img.shields.io/badge/Atlassian-★★-004fc6" },
+        E6: { root: "E", text: "ETC_6", x: 728, y: 531, url: "https://img.shields.io/badge/Slack-★★★-481449" },
+        E7: { root: "E", text: "ETC_7", x: 816, y: 575, url: "https://img.shields.io/badge/Notion-★★★-181818" },
+        E8: { root: "E", text: "ETC_8", x: 833, y: 639, url: "https://img.shields.io/badge/ClickUp-★★★-f75d7" },
+    }
+
+    const drawNode = (item) => {
+        const { x, y, text, color } = item
+        ctx.beginPath();
+        ctx.rect(x, y, 92, 20);
+        ctx.fillStyle = color;
+        ctx.fill();
+
+        ctx.strokeStyle = "black";
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "black";
+        ctx.font = "0.8rem sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, x + 46, y + 10);
+    }
+
+    const drawLine = (item) => {
+        if (!item?.root) return false
+
+        const start = item
+        const end = skills[start.root]
+
+        ctx.beginPath();
+        ctx.moveTo(start.x + 46, start.y + 10);
+        ctx.lineTo(end.x + 46, end.y + 10);
+        ctx.strokeStyle = "black";
+        ctx.stroke();
+
+    }
+
+    Object.values(skills).forEach((skill) => {
+        drawLine(skill)
+    })
+
+    Object.values(skills).forEach((skill) => {
+        const { root, text, x, y, url, color } = skill
+
+        if (!!url) {
+            const img = new Image()
+            img.onload = function (e) {
+                const width = 20 * img.width / img.height
+
+                ctx.drawImage(img, x + ((92 - width) / 2), y, width, 20)
+            }
+            img.src = url
+        } else {
+            drawNode(skill)
+        }
+
+    })
+
+
+
+</script>
